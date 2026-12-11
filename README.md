@@ -1,48 +1,48 @@
-# Daniel Amaya
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./banner-dark.svg">
+  <img src="./banner-light.svg" alt="Daniel Amaya — Senior Cloud, DevSecOps and Platform Engineering" width="100%">
+</picture>
 
-Senior Cloud / DevSecOps Engineer. I build the Kubernetes layer that makes
-self-hosted GPU inference governable: **who is allowed to call a model, what it
-costs per request, and what happens when the GPU faults.**
+I build and secure the infrastructure layer: Kubernetes platforms, multi-cloud
+provisioning, and the controls that are supposed to enforce something — making
+sure they actually do.
 
-**Right now:** admission control and per-tenant cost attribution for inference
-running on your own GPUs — as Kubernetes-native components, not a SaaS bill you
-read at the end of the month.
+**Right now:** platform components where the governance is part of the system
+rather than a document about it. Admission that refuses, budgets that bind,
+costs attributed to whoever spent them.
 
-## What I'm building
+### What I work on
 
-Kubernetes-native pieces for three things: **governing self-hosted inference**
-(admission control, per-tenant budgets, cost per request, and the path from a
-model running on a laptop to vLLM on a cluster), **GPU RAN** (NVIDIA Aerial
-5G/6G gNodeB lifecycle as CRDs, plus the control plane around it), and **the
-test rigs that produce the numbers** for both.
+**Kubernetes platforms** — operators and CRDs, so an environment is a resource
+someone can request rather than a ticket someone has to action.
 
-The pinned repos below are what I'm on right now.
+**Infrastructure as code** — Terraform and Terragrunt, reusable modules with
+compositions per environment. No copy-pasted provider blocks.
 
-Go · Kubernetes operators & CRDs · Terraform / Terragrunt · NVIDIA Aerial &
-DCGM · vLLM / Ollama · Postgres · Rust · AWS / GCP / Azure
+**Security and compliance** — least-privilege roles, admission policy, audit
+trails. A control is only a control if it has failed on purpose at least once.
 
-## How I work
+**Backends and observability** — Go services, Postgres, metrics and traces that
+answer a question instead of filling a dashboard.
 
-Three habits. Each one is checkable in the repos above — that is the point of
-listing them.
+**Specialised workloads** — GPU and AI infrastructure, and telecom RAN on
+Kubernetes, where the failure modes are hardware and the budget is real money.
+
+### How I work
 
 **A guard is not a control until it has failed on purpose.** Every check I add
-gets mutated in isolation, to prove it catches the thing it claims to catch, and
-then restored. A test that has never been red has never been tested.
+gets mutated in isolation to prove it catches what it claims to, then restored.
+A test that has never been red has never been tested.
 
-**A claim in a doc is a claim about the code.** Several of these repos carry an
-FMEA table or a hardening log where every row names the test that holds it up.
-When a row and the code disagree, the row is the defect — including, and
-especially, when the row is more generous than the code deserves.
+**A claim in a doc is a claim about the code.** When a runbook and the system
+disagree, the runbook is the defect — especially when it is more generous than
+the system deserves.
 
 **An instrument that reports a clean result might not have looked.** An empty
-grep, a cached test, a guard whose own file is the thing it is checking. I
+grep, a cached test, a check whose own file is the thing it is checking. I
 validate the measurement before I trust the measurement.
 
-## Elsewhere
+### Contact
 
-[LinkedIn](https://linkedin.com/in/amayabdaniel) ·
-[X](https://twitter.com/iamdevdan) ·
-iamdevdan@outlook.com
-
-Open to Senior Platform / DevSecOps / Cloud Architecture work.
+**iamdevdanaca@outlook.com** — open to Senior Platform, DevSecOps and Cloud
+Architecture work.
